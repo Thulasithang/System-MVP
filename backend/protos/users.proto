@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+service CheckUser {
+  rpc CheckUserExists (UserRequest) returns (User) {}
+  rpc SendEmailsToUsers (UsersList) returns (EmailsSent) {}
+}
+
+message UserRequest {
+  uint32 userId = 1;
+}
+
+message User {
+  bool userExists = 1;
+}
+
+
+message UsersList {
+  repeated userBookingData bookedUsers = 1;
+}
+
+message userBookingData {
+  int32 userId = 1;
+  string bookedAt = 2;
+  string dateBooked = 3;
+  repeated string slotsBooked = 4;
+}
+
+message EmailsSent {
+  bool emailsSent = 1;
+}

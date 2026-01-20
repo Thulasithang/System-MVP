@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+service CheckFacility {
+  rpc CheckFacilityExists (FacilityRequest) returns (Facility) {}
+  rpc BookCoach (CoachRequest) returns (UpdatedBookedCoachStatus) {}
+}
+
+message FacilityRequest {
+  uint32 facilityId = 1;
+//   string date = 2;
+//   repeated string timeSlots = 3;
+}
+
+message Facility {
+  bool FacilityExists = 1;
+//   bool timeSlotsAvailable = 2;
+}
+
+message CoachRequest {
+  uint32 coachId = 1;
+  string date = 3;
+  repeated string timeSlotArr = 4;
+}
+
+message UpdatedBookedCoachStatus {
+  bool coachBooked = 1;
+}

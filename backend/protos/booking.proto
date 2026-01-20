@@ -1,0 +1,48 @@
+// syntax = "proto3";
+
+// service BookingService {
+//   rpc CheckFacilityExistence(CheckFacilityExistenceRequest) returns (CheckFacilityExistenceResponse) {}
+// }
+
+// message CheckFacilityExistenceRequest {
+//   string facilityId = 1;
+// }
+
+// message CheckFacilityExistenceResponse {
+//   bool exists = 1;
+//   repeated TimeSlot timeSlots = 2;
+// }
+
+// message TimeSlot {
+//   string startTime = 1;
+//   string endTime = 2;
+//   bool available = 3;
+// } 
+
+
+syntax = "proto3";
+
+service Booking {
+  rpc FindBookedUsers (disabledTimeSlotsByCoach) returns (BookedUsers) {}
+}
+
+message disabledTimeSlotsByCoach {
+  string coachId = 1;
+  string date = 2;
+  repeated string timeSlots = 3;
+}
+
+message BookedUsers {
+  repeated userBookingData bookedUsers = 1;
+} 
+
+message userBookingData {
+  int32 userId = 1;
+  string bookedAt = 2;
+  string dateBooked = 3;
+  repeated string slotsBooked = 4;
+}
+
+
+
+
